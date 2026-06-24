@@ -1,0 +1,7 @@
+arb-dir: lib/core/i18n/arb
+template-arb-file: app_{{default_language}}.arb
+output-dir: lib/core/i18n/gen
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+synthetic-package: false
+nullable-getter: false

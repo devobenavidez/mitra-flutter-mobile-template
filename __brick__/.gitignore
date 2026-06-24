@@ -1,0 +1,28 @@
+# Dart/Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.packages
+pubspec.lock        # app (no librería): se resuelve en cada entorno; pinneado vía constraints
+
+# Artefactos generados por build_runner (se regeneran; CI corre codegen)
+**/*.g.dart
+**/*.freezed.dart
+lib/api/            # DTOs generados desde el contrato OpenAPI (specs)
+lib/core/i18n/gen/  # localizaciones generadas (flutter gen-l10n)
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Firebase (secretos / config por proyecto — generados con flutterfire configure)
+lib/firebase_options.dart
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+
+# Env
+*.env

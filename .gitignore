@@ -1,0 +1,8 @@
+# Pack repo — no artefactos de build de Mason/Dart
+.dart_tool/
+.mason/
+build/
+*.log
+
+# Nota: los archivos dentro de __brick__/ SÍ se versionan (son la plantilla).
+# El .gitignore del proyecto GENERADO vive en __brick__/.gitignore

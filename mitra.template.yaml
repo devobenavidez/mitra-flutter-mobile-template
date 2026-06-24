@@ -1,0 +1,53 @@
+# Contrato máquina del template — lo lee Mitra para orquestar este pack.
+# Ver docs/template-contract.md (§7) del repo Mitra.
+id: mobile-flutter-clean-riverpod
+role: mobile                      # backend | web | mobile
+engine: mason                     # motor de scaffolding nativo (brick Mason)
+version: 0.1.0                    # tag del submódulo en Mitra
+language: dart
+framework: flutter-3.41           # canal stable; versión real pineada en pubspec.yaml
+
+requires:                         # /project-setup verifica estos SDKs/herramientas
+  - "flutter >= 3.41"
+  - "dart >= 3.11"
+  - "mason_cli"                   # dart pub global activate mason_cli
+  - "node"                        # @redocly/cli (bundling OpenAPI) vía npx
+
+invoke:                           # cómo genera Mitra (placeholders que resuelve Mitra)
+  install: "mason add mitra_mobile --path ."
+  create: >
+    mason make mitra_mobile
+    -o {output_dir}
+    --project_name {project_name}
+    --org_name {org_slug}
+    --org_display {organization}
+    --description \"{description}\"
+    --default_language {default_language}
+    --on-conflict overwrite
+
+params_map:                       # answer de Mitra → variable del brick
+  project_name: "{project_name}"          # ej. Anubis (PascalCase; el brick deriva snake/param case)
+  org_slug: "{organization_slug}"         # ej. kynetra (lowercase → bundle id com.kynetra.anubis)
+  output_dir: "{project_slug}-mobile"     # ej. anubis-mobile
+
+commands:                         # se copian a shared/project-config.md
+  build: "flutter build apk --flavor dev -t lib/main_dev.dart"
+  test: "flutter test"
+  lint: "flutter analyze"
+  format: "dart format ."
+  bundle: "pwsh ./scripts/bundle-module-openapi.ps1"
+  codegen: "dart run build_runner build --delete-conflicting-outputs"
+
+specs_mount: /specs               # punto de montaje del submódulo de specs (contrato §4)
+
+openapi:
+  role: generates-client          # el mobile CONSUME el contrato: genera cliente+modelos
+  generator: swagger_dart_code_generator
+  bundler: "@redocly/cli"         # mismo bundler que el backend (nombres de componentes preservados)
+  output: lib/api                 # artefactos generados — NUNCA editar a mano
+
+scaffold_module:                  # cómo se crea una feature nueva en el proyecto generado
+  command: "pwsh ./scripts/create-feature.ps1 -FeatureName <plural>"
+  note: "Nombre de feature en PLURAL (items, orders); la entidad es singular (Item, Order)."
+
+golden_path_module: items         # feature de ejemplo de referencia incluida de fábrica

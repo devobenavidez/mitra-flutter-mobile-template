@@ -1,0 +1,24 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/api/**"          # artefactos generados desde el contrato OpenAPI
+    - "lib/core/i18n/gen/**" # localizaciones generadas
+  errors:
+    # Falla el build ante imports que rompen la regla de dependencias por capa.
+    depend_on_referenced_packages: error
+
+linter:
+  rules:
+    # No exigimos doc pública en una app (sí tendría sentido en una librería).
+    public_member_api_docs: false
+    # Estilísticas que pelean con la legibilidad del golden-path y el código templated.
+    lines_longer_than_80_chars: false
+    directives_ordering: false        # agrupamos por origen, no alfabético global
+    sort_pub_dependencies: false      # pubspec agrupado por propósito con comentarios
+    comment_references: false         # docs referencian tipos de otras capas a propósito
+    specify_nonobvious_property_types: false
+    no_runtimetype_tostring: false    # Failure.toString usa runtimeType (solo logs/debug)
+    unreachable_from_main: false       # servicios usados vía DI, no directo desde main

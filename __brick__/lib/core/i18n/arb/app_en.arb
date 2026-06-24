@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "appTitle": "{{project_name}}",
+  "@appTitle": { "description": "App display name" },
+  "itemsTitle": "Items",
+  "@itemsTitle": {},
+  "retry": "Retry",
+  "@retry": {},
+  "errorNetwork": "No connection. Check your network.",
+  "@errorNetwork": {},
+  "errorServer": "A server error occurred.",
+  "@errorServer": {},
+  "errorUnknown": "An unexpected error occurred.",
+  "@errorUnknown": {},
+  "errorAuth": "Your session expired. Please sign in again.",
+  "@errorAuth": {}
+}

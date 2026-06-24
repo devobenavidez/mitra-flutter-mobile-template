@@ -1,0 +1,22 @@
+# Configuración de build_runner.
+# El cliente HTTP NO se genera (build_only_models: true) — Dio vive en lib/core/network
+# y en los datasources. Aquí solo se generan los DTOs desde el contrato OpenAPI bundleado.
+targets:
+  $default:
+    sources:
+      - lib/**
+      - openapi-bundled/**
+      - pubspec.*
+    builders:
+      swagger_dart_code_generator:
+        options:
+          # Lee los specs bundleados (salida de scripts/bundle-module-openapi.ps1, redocly).
+          input_folder: "openapi-bundled/"
+          output_folder: "lib/api/"
+          # Solo modelos: nada de clientes Chopper (usamos Dio).
+          build_only_models: true
+          # Un archivo de modelos por spec de módulo.
+          separate_models: true
+          # camelCase en Dart aunque el contrato venga en otra convención.
+          use_path_for_request_names: false
+          override_equals_and_hashcode: true

@@ -1,0 +1,68 @@
+name: {{project_name.snakeCase()}}
+description: "{{description}}"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State / DI
+  flutter_riverpod: ^3.3.2          # providers declarados a mano (sin riverpod_generator)
+
+  # Navegación
+  go_router: ^17.3.0
+
+  # HTTP (transporte + interceptores). Los DTOs se GENERAN aparte (ver build.yaml).
+  dio: ^5.9.2
+
+  # Modelos
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+  # Tokens / secure storage
+  flutter_secure_storage: ^10.3.1
+
+  # Cache / offline (BD local relacional)
+  drift: ^2.34.0
+  sqlite3_flutter_libs: ^0.6.0+eol
+  path_provider: ^2.1.6
+  path: ^1.9.1
+
+  # Firebase: push + crash + analytics
+  firebase_core: ^4.10.0
+  firebase_messaging: ^16.3.0
+  firebase_crashlytics: ^5.2.3
+  firebase_analytics: ^12.4.2
+
+  # IDs (UUID v7, mismo esquema que backend/web) e i18n
+  uuid: ^4.5.3
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Lints estrictos
+  very_good_analysis: ^10.2.0
+
+  # Codegen
+  build_runner: ^2.15.0
+  freezed: ^3.2.5
+  json_serializable: ^6.14.0
+  drift_dev: ^2.34.0
+  swagger_dart_code_generator: ^4.1.1   # build_only_models: true → solo DTOs (ver build.yaml)
+
+  # Tests
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+  generate: true                        # genera l10n desde los ARB (ver l10n.yaml)

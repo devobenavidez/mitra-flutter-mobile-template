@@ -1,0 +1,37 @@
+name: mitra_mobile
+description: >-
+  Pack mobile de Mitra — app Flutter con Clean Architecture por feature, Riverpod,
+  cliente OpenAPI generado desde /specs (swagger_dart_code_generator), Dio,
+  drift (cache/offline), Firebase (FCM + Crashlytics + Analytics), go_router, freezed.
+  Golden-path 'items' espejando el módulo Items del backend hexagonal.
+version: 0.1.0
+
+environment:
+  mason: ">=0.1.0-dev <0.2.0"
+
+vars:
+  project_name:
+    type: string
+    description: Nombre del proyecto en PascalCase (el brick deriva snake_case y param-case).
+    default: App
+    prompt: Nombre del proyecto (PascalCase, ej. Anubis)
+  org_name:
+    type: string
+    description: Slug de la organización en minúsculas, para el bundle/application id.
+    default: acme
+    prompt: Slug de organización en minúsculas (ej. kynetra)
+  org_display:
+    type: string
+    description: Nombre visible de la organización.
+    default: Acme
+    prompt: Nombre visible de la organización (ej. Kynetra)
+  description:
+    type: string
+    description: Descripción corta de la app (va a pubspec.yaml).
+    default: A Mitra-generated Flutter app.
+    prompt: Descripción de la app
+  default_language:
+    type: string
+    description: Idioma por defecto (código ISO).
+    default: es
+    prompt: Idioma por defecto (es | en)

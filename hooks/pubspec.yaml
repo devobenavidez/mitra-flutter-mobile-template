@@ -1,0 +1,8 @@
+name: mitra_mobile_hooks
+description: Hooks de generación del brick mitra_mobile.
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  mason: ^0.1.0
